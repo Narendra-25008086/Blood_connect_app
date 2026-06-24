@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Frequently asked questions about blood donation and the Blood Connect platform."/>
+  <meta name="theme-color" content="#E0192D"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <title>FAQ — Blood Connect</title>
+</head>
+<body>
+<div id="page-loader" aria-hidden="true">
+  <div class="loader-drop"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="white" opacity="0.9"/></svg></div>
+  <div class="loader-text">BLOOD CONNECT</div>
+</div>
+<div id="toast-container" role="status" aria-live="polite"></div>
+
+<nav class="navbar" role="navigation">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <svg class="drop-icon" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/></svg>
+      Blood Connect
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="request.html">Request Blood</a>
+      <a href="requests.html">View Requests</a><a href="compatibility.html">Compatibility</a>
+      <a href="guide.html">Donate Guide</a><a href="faq.html" class="active">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <a href="request.html" class="btn nav-sos">🆘 SOS</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a><a href="request.html">🩸 Request Blood</a>
+  <a href="requests.html">📋 View Requests</a><a href="compatibility.html">🔬 Compatibility</a>
+  <a href="guide.html">💉 Donate Guide</a><a href="faq.html" class="active">❓ FAQ</a>
+  <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="hero-badge" style="display:inline-flex;margin-bottom:16px">❓ HELP CENTER</div>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about Blood Connect and blood donation. Can't find your answer? Contact us.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <h3 style="margin-bottom:20px;color:var(--red-main)">About Blood Connect</h3>
+    <div class="faq-list" style="margin-bottom:48px">
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          What is Blood Connect?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Blood Connect is a free, open emergency blood request platform that connects patients who need blood with potential donors in their area. It requires no login or signup — just post a request or browse existing requests and contact donors directly.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          Is this platform free to use?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, absolutely free. Blood Connect is a non-commercial humanitarian platform. We will never charge patients, donors, or hospitals for using any feature on this platform. Blood saves lives — it should never come with a price tag.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          Do I need to register or log in?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>No. Blood Connect requires zero registration, no login, and no account. Just visit the platform, post a request, and start receiving donor contacts. This ensures the fastest possible response in emergencies.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          How long does a request stay visible?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Blood requests automatically expire after 48 hours to keep the platform clutter-free and ensure only active, relevant requests are shown. Critical-urgency requests are given extended visibility. If you still need blood after 48 hours, simply post a new request.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          Can I install Blood Connect as an app?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes! Blood Connect is a Progressive Web App (PWA). When you visit the site on your mobile device, you'll see an "Install" prompt. After installing, it appears on your home screen and works like a native app — with offline support and fast loading.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:20px;color:var(--red-main)">Posting a Blood Request</h3>
+    <div class="faq-list" style="margin-bottom:48px">
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          How do I post a blood request?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Click "Request Blood" in the navigation or the "SOS Request" button. Fill in the patient details — name, blood group, hospital, location, contact number, units needed, and urgency level. Submit, and your request will instantly be visible to all visitors.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          What is the difference between urgency levels?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Critical:</strong> Life-threatening emergency requiring blood within hours. These are pinned at the top.<br/>
+          <strong>High:</strong> Needed within 24 hours — surgery scheduled tomorrow, for example.<br/>
+          <strong>Medium:</strong> Needed within 2–3 days.<br/>
+          <strong>Low:</strong> Not urgent, stocking up or elective procedure.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          What happens after I submit a request?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Your request is immediately stored and displayed on the "View Requests" page. Donors browsing the platform will see your request and can contact you via WhatsApp, phone call, or SMS directly. Share the request link on social media and WhatsApp groups for faster reach.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          Can I edit or delete my request?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Currently, requests cannot be edited or deleted manually. They auto-expire after 48 hours. If your request has been fulfilled, please note it in the "Additional Notes" field when you first post so donors are informed. We're working on manual control features.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:20px;color:var(--red-main)">About Blood Donation</h3>
+    <div class="faq-list" style="margin-bottom:48px">
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          Is blood donation safe?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, blood donation is completely safe. Sterile, single-use needles and equipment are used for every donor. You cannot contract any disease by donating blood. Your body replenishes the donated volume within 24–48 hours, and full red cell recovery takes 4–6 weeks.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          How often can I donate blood?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Whole blood: every 3 months (4 times per year). Platelets: every 2 weeks (up to 24 times per year). Plasma: every 4 weeks. Red cells (double unit): every 16 weeks. Always follow your doctor's advice and the blood bank's guidelines.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          Does blood donation hurt?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>You may feel a brief pinch when the needle is inserted — similar to a routine blood test. The actual donation process (8–10 minutes) is painless for most people. Some donors report mild arm soreness afterward, which typically disappears within 24 hours.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          What is the rarest blood group in India?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>AB- (AB Negative) is the rarest blood group in India, found in less than 0.5% of the population. O- (O Negative), while the "universal donor," is also rare at about 2%. If you have a rare blood group, your donations are especially valuable — please consider donating regularly.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:20px;color:var(--red-main)">Privacy & Data</h3>
+    <div class="faq-list" style="margin-bottom:48px">
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          Is my contact number shared publicly?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes — when you post a blood request, your contact number is partially masked in the display but available via the WhatsApp and Call buttons. This is necessary for donors to reach you. We recommend using a number you're comfortable sharing, such as a family member's number, for the duration of the request.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+          How is my data used?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">
+          <p>Your data is stored securely in Google Sheets via Google Apps Script. We do not sell, share, or use your data for marketing. Data is used solely to display blood requests to potential donors. All requests auto-delete after 48 hours. Read our full <a href="privacy.html" style="color:var(--red-main)">Privacy Policy</a> for details.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Still have questions -->
+    <div style="background:var(--surface2);border-radius:var(--radius-xl);padding:48px;text-align:center" class="fade-in">
+      <h2 style="margin-bottom:12px">Still have questions?</h2>
+      <p style="margin-bottom:28px">We're here to help. Reach out via our contact page or WhatsApp us directly.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-primary">📞 Contact Us</a>
+        <a href="guide.html" class="btn btn-outline">💉 Read Donation Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg width="28" height="35" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/></svg>Blood Connect</div>
+        <p class="footer-desc">Emergency blood request platform. Free, fast, and trusted.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="index.html">Home</a></li><li><a href="request.html">Request Blood</a></li><li><a href="requests.html">View Requests</a></li></ul></div>
+      <div class="footer-col"><h4>Info</h4><ul><li><a href="guide.html">Donation Guide</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Emergency</h4><ul><li><a href="tel:104">📞 104 — Blood Bank</a></li><li><a href="tel:108">🚑 108 — Ambulance</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <span>Blood Connect made under JN FREE LANCING COMPANY</span>
+      <span class="dev-credit">Developed with ❤️ by <a href="https://www.linkedin.com/in/narendra-krishnan-k-s-a0646137b/?skipRedirect=true" target="_blank">Narendra Krishnan K S (AIML)</a> &nbsp;·&nbsp; 💝 Special thanks to <strong>JUHI JAHAN T S (CS)</strong></span>
+    </div>
+  </div>
+</footer>
+<button id="back-top" aria-label="Back to top">↑</button>
+<script src="js/api.js"></script><script src="js/search.js"></script><script src="js/dashboard.js"></script><script src="js/app.js"></script>
+</body>
+</html>

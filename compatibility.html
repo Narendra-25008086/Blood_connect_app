@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Complete blood group compatibility chart. Find who can donate to whom and who you can receive blood from."/>
+  <meta name="theme-color" content="#E0192D"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <title>Blood Compatibility Chart — Blood Connect</title>
+</head>
+<body>
+<div id="page-loader" aria-hidden="true">
+  <div class="loader-drop"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="white" opacity="0.9"/></svg></div>
+  <div class="loader-text">BLOOD CONNECT</div>
+</div>
+<div id="toast-container" role="status" aria-live="polite"></div>
+
+<nav class="navbar" role="navigation">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <svg class="drop-icon" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/></svg>
+      Blood Connect
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="request.html">Request Blood</a>
+      <a href="requests.html">View Requests</a><a href="compatibility.html" class="active">Compatibility</a>
+      <a href="guide.html">Donate Guide</a><a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <a href="request.html" class="btn nav-sos">🆘 SOS</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a><a href="request.html">🩸 Request Blood</a>
+  <a href="requests.html">📋 View Requests</a><a href="compatibility.html" class="active">🔬 Compatibility</a>
+  <a href="guide.html">💉 Donate Guide</a><a href="faq.html">❓ FAQ</a>
+  <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="hero-badge" style="display:inline-flex;margin-bottom:16px">🔬 COMPATIBILITY GUIDE</div>
+    <h1>Blood Compatibility Chart</h1>
+    <p>Understand which blood groups are compatible for donation and transfusion. Critical knowledge for every emergency.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Quick Checker -->
+    <div class="search-card fade-in" style="max-width:600px;margin:0 auto 56px">
+      <h2 style="font-size:1.3rem;margin-bottom:20px;text-align:center">⚡ Quick Compatibility Check</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+        <div class="form-group">
+          <label for="donor-type">Donor Blood Group</label>
+          <select id="donor-type" class="form-control">
+            <option value="">Select donor</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="recipient-type">Recipient Blood Group</label>
+          <select id="recipient-type" class="form-control">
+            <option value="">Select recipient</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+      </div>
+      <div id="compat-check-result" style="text-align:center;min-height:60px;display:flex;align-items:center;justify-content:center"></div>
+    </div>
+
+    <!-- Full Table -->
+    <div class="section-header">
+      <span class="eyebrow">Full Chart</span>
+      <h2>Complete Compatibility Matrix</h2>
+      <p>✅ = Compatible &nbsp;|&nbsp; ❌ = Incompatible</p>
+    </div>
+    <div class="compat-table-wrap fade-in">
+      <table class="compat-table" role="table" aria-label="Blood compatibility matrix">
+        <thead>
+          <tr>
+            <th>Donor ↓ / Recipient →</th>
+            <th>A+</th><th>A-</th><th>B+</th><th>B-</th>
+            <th>AB+</th><th>AB-</th><th>O+</th><th>O-</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A+</td>  <td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td></tr>
+          <tr><td>A-</td>  <td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td></tr>
+          <tr><td>B+</td>  <td class="no">❌</td><td class="no">❌</td><td class="yes">✅</td><td class="no">❌</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td></tr>
+          <tr><td>B-</td>  <td class="no">❌</td><td class="no">❌</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td></tr>
+          <tr><td>AB+</td> <td class="no">❌</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td></tr>
+          <tr><td>AB-</td> <td class="no">❌</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td></tr>
+          <tr><td>O+</td>  <td class="yes">✅</td><td class="no">❌</td><td class="yes">✅</td><td class="no">❌</td><td class="yes">✅</td><td class="no">❌</td><td class="yes">✅</td><td class="no">❌</td></tr>
+          <tr><td>O-</td>  <td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Individual Cards -->
+    <div class="section-header" style="margin-top:64px">
+      <span class="eyebrow">Details</span>
+      <h2>Blood Group Profiles</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">
+      <div class="info-card fade-in">
+        <h3>🔴 A+ (A Positive)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~28% of Indians</p>
+        <ul>
+          <li>Can donate to: A+, AB+</li>
+          <li>Can receive from: A+, A-, O+, O-</li>
+          <li>Common in: South Asia, Europe</li>
+          <li>Frequency: 2nd most common</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <h3>🔴 A- (A Negative)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~2% of Indians</p>
+        <ul>
+          <li>Can donate to: A+, A-, AB+, AB-</li>
+          <li>Can receive from: A-, O-</li>
+          <li>Important: Can donate to Rh+ and Rh-</li>
+          <li>Frequency: Rare — always needed</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <h3>🔵 B+ (B Positive)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~38% of Indians</p>
+        <ul>
+          <li>Can donate to: B+, AB+</li>
+          <li>Can receive from: B+, B-, O+, O-</li>
+          <li>Most common in South Asia</li>
+          <li>Frequency: Most common in India</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <h3>🔵 B- (B Negative)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~2% of Indians</p>
+        <ul>
+          <li>Can donate to: B+, B-, AB+, AB-</li>
+          <li>Can receive from: B-, O-</li>
+          <li>Rare group, high demand</li>
+          <li>Frequency: Uncommon</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <h3>🟣 AB+ (Universal Receiver)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~7% of Indians</p>
+        <ul>
+          <li>Can donate to: AB+ only</li>
+          <li>Can receive from: ALL blood groups</li>
+          <li>Universal plasma donor</li>
+          <li>Frequency: Uncommon</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <h3>🟣 AB- (AB Negative)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~0.5% of Indians</p>
+        <ul>
+          <li>Can donate to: AB+, AB-</li>
+          <li>Can receive from: A-, B-, AB-, O-</li>
+          <li>Rarest blood group</li>
+          <li>Frequency: Extremely rare</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <h3>🟢 O+ (O Positive)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~37% of Indians</p>
+        <ul>
+          <li>Can donate to: A+, B+, AB+, O+</li>
+          <li>Can receive from: O+, O-</li>
+          <li>Most common blood group</li>
+          <li>Frequency: Most common</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <h3>🟢 O- (Universal Donor)</h3>
+        <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:12px">Population: ~2% of Indians</p>
+        <ul>
+          <li>Can donate to: ALL blood groups</li>
+          <li>Can receive from: O- only</li>
+          <li>Critical for emergencies</li>
+          <li>Frequency: Rare but vital</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Info Banner -->
+    <div style="background:var(--red-glow);border-radius:var(--radius-lg);padding:28px 32px;margin-top:48px;display:flex;gap:20px;align-items:flex-start" class="fade-in">
+      <span style="font-size:2rem;flex-shrink:0">⚠️</span>
+      <div>
+        <h3 style="margin-bottom:8px;color:var(--red-main)">Important Medical Note</h3>
+        <p style="font-size:0.88rem">Blood transfusions are medical procedures performed only by qualified healthcare professionals. This chart is for general awareness only. In emergencies, always consult your treating physician. Cross-matching tests are mandatory before any transfusion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg width="28" height="35" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/></svg>Blood Connect</div>
+        <p class="footer-desc">Emergency blood request platform. Free, fast, and trusted.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="index.html">Home</a></li><li><a href="request.html">Request Blood</a></li><li><a href="requests.html">View Requests</a></li></ul></div>
+      <div class="footer-col"><h4>Info</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="guide.html">Donation Guide</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Emergency</h4><ul><li><a href="tel:104">📞 104 — Blood Bank</a></li><li><a href="tel:108">🚑 108 — Ambulance</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <span>Blood Connect made under JN FREE LANCING COMPANY</span>
+      <span class="dev-credit">Developed with ❤️ by <a href="https://www.linkedin.com/in/narendra-krishnan-k-s-a0646137b/?skipRedirect=true" target="_blank">Narendra Krishnan K S (AIML)</a> &nbsp;·&nbsp; 💝 Special thanks to <strong>JUHI JAHAN T S (CS)</strong></span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<script src="js/api.js"></script>
+<script src="js/search.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Compatibility checker
+  const COMPAT = {
+    'O-': ['A+','A-','B+','B-','AB+','AB-','O+','O-'],
+    'O+': ['A+','B+','AB+','O+'],
+    'A-': ['A+','A-','AB+','AB-'],
+    'A+': ['A+','AB+'],
+    'B-': ['B+','B-','AB+','AB-'],
+    'B+': ['B+','AB+'],
+    'AB-': ['AB+','AB-'],
+    'AB+': ['AB+'],
+  };
+  function checkCompat() {
+    const donor = document.getElementById('donor-type').value;
+    const recipient = document.getElementById('recipient-type').value;
+    const result = document.getElementById('compat-check-result');
+    if (!donor || !recipient) { result.innerHTML = '<span style="color:var(--text-mid);font-size:0.9rem">Select both blood groups to check</span>'; return; }
+    const ok = (COMPAT[donor] || []).includes(recipient);
+    result.innerHTML = ok
+      ? `<div style="background:#E8F5E9;color:#2E7D32;padding:16px 28px;border-radius:50px;font-weight:700;font-size:1.1rem">✅ Compatible — ${donor} can donate to ${recipient}</div>`
+      : `<div style="background:#FFE5E8;color:#C0152A;padding:16px 28px;border-radius:50px;font-weight:700;font-size:1.1rem">❌ Incompatible — ${donor} cannot donate to ${recipient}</div>`;
+  }
+  document.getElementById('donor-type').addEventListener('change', checkCompat);
+  document.getElementById('recipient-type').addEventListener('change', checkCompat);
+</script>
+</body>
+</html>

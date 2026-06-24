@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Browse all active blood requests on Blood Connect. Search by blood group, location, and urgency."/>
+  <meta name="theme-color" content="#E0192D"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <title>View Blood Requests — Blood Connect</title>
+</head>
+<body>
+<div id="page-loader" aria-hidden="true">
+  <div class="loader-drop"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="white" opacity="0.9"/></svg></div>
+  <div class="loader-text">BLOOD CONNECT</div>
+</div>
+<div id="toast-container" role="status" aria-live="polite"></div>
+
+<nav class="navbar" role="navigation">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <svg class="drop-icon" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/></svg>
+      Blood Connect
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="request.html">Request Blood</a>
+      <a href="requests.html" class="active">View Requests</a>
+      <a href="compatibility.html">Compatibility</a>
+      <a href="guide.html">Donate Guide</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <a href="request.html" class="btn nav-sos">🆘 SOS Request</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a><a href="request.html">🩸 Request Blood</a>
+  <a href="requests.html" class="active">📋 View Requests</a><a href="compatibility.html">🔬 Compatibility</a>
+  <a href="guide.html">💉 Donate Guide</a><a href="faq.html">❓ FAQ</a>
+  <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="hero-badge" style="display:inline-flex;margin-bottom:16px"><span class="pulse-dot"></span> LIVE REQUESTS</div>
+    <h1>Active Blood Requests</h1>
+    <p>Browse, search, and filter real-time blood requests. Contact donors or patients directly via WhatsApp, call, or SMS.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Stats Row -->
+    <div id="page-stats" class="stats-grid" style="margin-bottom:40px">
+      <div class="skeleton-card" style="min-height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton-card" style="min-height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton-card" style="min-height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton-card" style="min-height:130px;border-radius:var(--radius-lg)"></div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar" role="search" aria-label="Filter blood requests">
+      <div class="search-wrap" style="flex:2;min-width:200px">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="filter-search" class="search-input"
+               placeholder="Search by name, hospital, location…" aria-label="Search requests"/>
+      </div>
+      <div class="filter-group">
+        <label for="filter-bg">Blood Group</label>
+        <select id="filter-bg" class="filter-select" aria-label="Filter by blood group">
+          <option value="">All Groups</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-urgency">Urgency</label>
+        <select id="filter-urgency" class="filter-select" aria-label="Filter by urgency">
+          <option value="">All</option>
+          <option value="Critical">🚨 Critical</option>
+          <option value="High">🔴 High</option>
+          <option value="Medium">🟡 Medium</option>
+          <option value="Low">🟢 Low</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-sort">Sort By</label>
+        <select id="filter-sort" class="filter-select" aria-label="Sort requests">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="urgency">By Urgency</option>
+          <option value="units">By Units</option>
+        </select>
+      </div>
+      <span id="results-info" class="results-info" aria-live="polite"></span>
+    </div>
+
+    <!-- Requests Grid -->
+    <div id="requests-grid" class="requests-grid" role="list" aria-label="Blood requests list">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Pagination -->
+    <nav id="pagination" class="pagination" aria-label="Requests pagination"></nav>
+
+    <!-- Charts Row -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px" class="fade-in">
+      <div id="bg-chart"></div>
+      <div id="loc-chart"></div>
+    </div>
+
+    <!-- Nearby Hospitals Map -->
+    <div class="section-header" style="margin-top:56px">
+      <span class="eyebrow">Nearby</span>
+      <h2>Find Nearby Blood Banks</h2>
+      <p>Locate your nearest blood bank or hospital for immediate assistance</p>
+    </div>
+    <div class="map-section fade-in">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d497698.7926762388!2d80.04901793750001!3d13.047478900000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sblood%20bank%20near%20me!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Nearby blood banks map" aria-label="Map showing nearby blood banks"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<div style="background:var(--gradient);padding:48px 0;text-align:center">
+  <div class="container">
+    <h2 style="color:#fff;margin-bottom:12px">Don't see what you need?</h2>
+    <p style="color:rgba(255,255,255,0.85);margin-bottom:28px">Post your own emergency request and reach donors in your area instantly</p>
+    <a href="request.html" class="btn btn-lg" style="background:#fff;color:var(--red-main)">🩸 Post a Blood Request</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg width="28" height="35" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/></svg>Blood Connect</div>
+        <p class="footer-desc">Emergency blood request platform. Free, fast, and trusted.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+          <a href="https://www.linkedin.com/in/narendra-krishnan-k-s-a0646137b/" target="_blank" class="social-btn" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="index.html">Home</a></li><li><a href="request.html">Request Blood</a></li><li><a href="guide.html">Donation Guide</a></li><li><a href="compatibility.html">Compatibility</a></li></ul></div>
+      <div class="footer-col"><h4>Info</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div class="footer-col"><h4>Emergency</h4><ul><li><a href="tel:104">📞 104 — Blood Bank</a></li><li><a href="tel:108">🚑 108 — Ambulance</a></li><li><a href="request.html">🆘 SOS Request</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <span>Blood Connect made under JN FREE LANCING COMPANY</span>
+      <span class="dev-credit">Developed with ❤️ by <a href="https://www.linkedin.com/in/narendra-krishnan-k-s-a0646137b/?skipRedirect=true" target="_blank">Narendra Krishnan K S (AIML)</a> &nbsp;·&nbsp; 💝 Special thanks to <strong>JUHI JAHAN T S (CS)</strong></span>
+      <div style="display:flex;gap:16px"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<div id="fab-wrap"><button class="fab-main" id="sos-btn" aria-label="SOS Emergency">🆘</button><span class="fab-label">SOS</span></div>
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<script src="js/api.js"></script>
+<script src="js/search.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

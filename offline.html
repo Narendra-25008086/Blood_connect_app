@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline — Blood Connect</title>
+  <style>
+    :root{--red:#E0192D}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#C0152A,#E0192D);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .card{background:#fff;border-radius:24px;padding:48px 36px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.3)}
+    .drop{font-size:4rem;margin-bottom:20px;animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+    h1{font-size:1.6rem;font-weight:800;color:#1A0A0C;margin-bottom:8px}
+    p{color:#5C2D35;font-size:0.95rem;line-height:1.6;margin-bottom:28px}
+    .btn{display:inline-block;background:linear-gradient(135deg,#C0152A,#E0192D);color:#fff;padding:14px 28px;border-radius:50px;font-weight:700;text-decoration:none;font-size:0.9rem;margin:6px}
+    .btn-outline{background:transparent;border:2px solid var(--red);color:var(--red)}
+    .emergency{background:#FFF5F5;border-radius:16px;padding:20px;margin-bottom:24px}
+    .emergency h3{color:var(--red);font-size:0.9rem;margin-bottom:12px}
+    .emergency a{display:block;color:#1A0A0C;font-weight:600;font-size:0.9rem;padding:6px 0;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="drop">🩸</div>
+    <h1>You're Offline</h1>
+    <p>Blood Connect needs an internet connection to load live requests and post emergency requests. Please reconnect and try again.</p>
+    <div class="emergency">
+      <h3>🚨 Emergency Numbers (No Internet Needed)</h3>
+      <a href="tel:104">📞 104 — National Blood Transfusion Council</a>
+      <a href="tel:108">🚑 108 — Emergency Ambulance</a>
+      <a href="tel:1800114477">🏥 1800-11-4477 — Health Helpline</a>
+    </div>
+    <a href="/" class="btn" onclick="location.reload()">↻ Try Again</a>
+    <a href="javascript:history.back()" class="btn btn-outline">← Go Back</a>
+  </div>
+</body>
+</html>

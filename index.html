@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Blood Connect — Emergency blood request platform. Find donors, post requests, save lives. Free, fast, and trusted."/>
+  <meta name="keywords" content="blood donation, blood bank, emergency blood, blood request, blood connect"/>
+  <meta name="author" content="Narendra Krishnan K S"/>
+  <meta property="og:title" content="Blood Connect — Save Lives"/>
+  <meta property="og:description" content="Emergency blood request platform connecting donors and patients instantly."/>
+  <meta property="og:type" content="website"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="theme-color" content="#E0192D"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <title>Blood Connect — Emergency Blood Request Platform</title>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Blood Connect","description":"Emergency blood request platform","url":"https://bloodconnect.app"}
+  </script>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader" aria-hidden="true">
+  <div class="loader-drop">
+    <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="white" opacity="0.9"/>
+    </svg>
+  </div>
+  <div class="loader-text">BLOOD CONNECT</div>
+  <div class="loader-sub">Connecting donors, saving lives</div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" role="status" aria-live="polite"></div>
+
+<!-- Install Banner -->
+<div id="install-banner" class="hidden" role="banner">
+  <span class="install-icon">📲</span>
+  <div>
+    <strong>Install Blood Connect</strong>
+    <span>Get instant alerts on your phone</span>
+  </div>
+  <button id="install-btn" class="btn btn-primary btn-sm">Install</button>
+  <button id="install-close" class="install-close" aria-label="Close">✕</button>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-brand" aria-label="Blood Connect Home">
+      <svg class="drop-icon" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/>
+      </svg>
+      Blood Connect
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="request.html">Request Blood</a>
+      <a href="requests.html">View Requests</a>
+      <a href="compatibility.html">Compatibility</a>
+      <a href="guide.html">Donate Guide</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <a href="request.html" class="btn nav-sos">🆘 SOS Request</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html" class="active">🏠 Home</a>
+  <a href="request.html">🩸 Request Blood</a>
+  <a href="requests.html">📋 View Requests</a>
+  <a href="compatibility.html">🔬 Compatibility</a>
+  <a href="guide.html">💉 Donate Guide</a>
+  <a href="faq.html">❓ FAQ</a>
+  <a href="contact.html">📞 Contact</a>
+</div>
+
+<!-- Emergency Banner -->
+<div class="emergency-banner" role="alert" aria-label="Emergency alerts">
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span class="banner-badge">🚨 LIVE</span>
+      <span class="banner-text">Emergency requests active now — <strong id="emergency-count">…</strong> critical cases need your help</span>
+      <span class="banner-badge">💉 DONATE</span>
+      <span class="banner-text">Every donation saves up to 3 lives — Be a hero today</span>
+      <span class="banner-badge">🏥 URGENT</span>
+      <span class="banner-text">Blood banks running low on O- and AB+ — Donors needed urgently</span>
+      <span class="banner-badge">🩸 ACT NOW</span>
+      <span class="banner-text">Register as a donor • Post emergency request • Share with your network</span>
+      <!-- Repeat for seamless marquee -->
+      <span class="banner-badge">🚨 LIVE</span>
+      <span class="banner-text">Emergency requests active now — <strong>critical cases need your help</strong></span>
+      <span class="banner-badge">💉 DONATE</span>
+      <span class="banner-text">Every donation saves up to 3 lives — Be a hero today</span>
+      <span class="banner-badge">🏥 URGENT</span>
+      <span class="banner-text">Blood banks running low on O- and AB+ — Donors needed urgently</span>
+      <span class="banner-badge">🩸 ACT NOW</span>
+      <span class="banner-text">Register as a donor • Post emergency request • Share with your network</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Hero section">
+  <div class="hero-bg-circles" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        LIVE BLOOD REQUEST PLATFORM
+      </div>
+      <h1>
+        Every Drop<br/>
+        <span>Saves A Life</span>
+      </h1>
+      <p>Connect with blood donors instantly. Post emergency requests, find compatible donors nearby, and save lives — all in one place, completely free.</p>
+      <div class="hero-ctas">
+        <a href="request.html" class="btn btn-lg btn-white">🩸 Request Blood Now</a>
+        <a href="requests.html" class="btn btn-lg btn-glass">📋 Browse Requests</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <strong id="stat-total">—</strong>
+          <span>Total Requests</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong id="stat-emergency">—</strong>
+          <span>Emergency</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong>170h</strong>
+          <span>Auto-Expiry</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong>Free</strong>
+          <span>Always</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="blood-drop-visual">
+        <svg class="drop-svg" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#fff;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#fff;stop-opacity:0.05"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 20 C100 20 20 100 20 150 C20 200 55 230 100 230 C145 230 180 200 180 150 C180 100 100 20 100 20Z"
+                fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+          <path d="M100 20 C100 20 20 100 20 150 C20 200 55 230 100 230 C145 230 180 200 180 150 C180 100 100 20 100 20Z"
+                fill="url(#dropGrad)"/>
+        </svg>
+        <div class="drop-inner-text">
+          <strong>O-</strong>
+          <span>Universal Donor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUICK SEARCH ════════════════════════════════════════ -->
+<section class="quick-search" aria-label="Quick blood search">
+  <div class="container">
+    <div class="search-card fade-in">
+      <h2>🔍 Find Blood Donors Fast</h2>
+      <form id="home-search-form" novalidate>
+        <div class="search-grid">
+          <div class="form-group">
+            <label for="hs-bg">Blood Group</label>
+            <select id="hs-bg" name="bloodGroup" class="form-control">
+              <option value="">All Groups</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="hs-loc">Location</label>
+            <input id="hs-loc" name="location" type="text" class="form-control" placeholder="City or area…"/>
+          </div>
+          <div class="form-group">
+            <label for="hs-urg">Urgency</label>
+            <select id="hs-urg" name="urgency" class="form-control">
+              <option value="">All</option>
+              <option value="Critical">🚨 Critical</option>
+              <option value="High">🔴 High</option>
+              <option value="Medium">🟡 Medium</option>
+              <option value="Low">🟢 Low</option>
+            </select>
+          </div>
+          <div class="form-group search-btn-wrap">
+            <button type="submit" class="btn btn-primary" style="width:100%">Search Requests</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ════════════════════════════════════════════════ -->
+<section class="section stats-section" aria-label="Platform statistics">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Impact</span>
+      <h2>Real Numbers, Real Lives</h2>
+      <p>See the difference Blood Connect is making across communities every day</p>
+    </div>
+    <div id="home-stats" class="stats-grid">
+      <!-- Populated by JS -->
+      <div class="stat-card skeleton-card" style="min-height:160px"></div>
+      <div class="stat-card skeleton-card" style="min-height:160px"></div>
+      <div class="stat-card skeleton-card" style="min-height:160px"></div>
+      <div class="stat-card skeleton-card" style="min-height:160px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RECENT REQUESTS ══════════════════════════════════════ -->
+<section class="section" aria-label="Recent blood requests">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Live Feed</span>
+      <h2>Active Blood Requests</h2>
+      <p>Emergency requests from patients across the region — your response can save a life</p>
+    </div>
+    <div id="recent-requests-grid" class="requests-grid">
+      <!-- Populated by JS -->
+    </div>
+    <div class="text-center" style="margin-top:40px">
+      <a href="requests.html" class="btn btn-primary btn-lg">View All Requests →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BLOOD GROUP CHART ════════════════════════════════════ -->
+<section class="section" style="background:var(--surface2)" aria-label="Blood demand analytics">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Analytics</span>
+      <h2>Blood Demand Insights</h2>
+      <p>Live statistics on which blood groups are most needed right now</p>
+    </div>
+    <div style="max-width:600px;margin:0 auto">
+      <div id="home-bg-chart" class="fade-in">
+        <div class="chart-card">
+          <div class="skeleton skeleton-line" style="height:20px;width:200px;margin-bottom:24px"></div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="skeleton skeleton-line" style="height:10px"></div>
+            <div class="skeleton skeleton-line wide" style="height:10px"></div>
+            <div class="skeleton skeleton-line mid" style="height:10px"></div>
+            <div class="skeleton skeleton-line" style="height:10px;width:70%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMPATIBILITY QUICK VIEW ══════════════════════════════ -->
+<section class="section compat-section" aria-label="Blood compatibility">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Compatibility</span>
+      <h2>Blood Group Quick Check</h2>
+      <p>Find out who can donate to whom — instantly</p>
+    </div>
+    <div style="max-width:400px;margin:0 auto 40px">
+      <div class="form-group">
+        <label for="quick-blood-search" style="text-align:center;display:block;margin-bottom:8px">Select Your Blood Group</label>
+        <select id="quick-blood-search" class="form-control" style="font-size:1.1rem;padding:14px">
+          <option value="">Choose blood group…</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+      </div>
+      <div id="compat-result"></div>
+    </div>
+    <div class="compat-cards">
+      <div class="compat-card fade-in"><div class="blood-type">A+</div><h4>Donate to A+, AB+</h4><p>Receive from A+, A-, O+, O-</p></div>
+      <div class="compat-card fade-in"><div class="blood-type">B+</div><h4>Donate to B+, AB+</h4><p>Receive from B+, B-, O+, O-</p></div>
+      <div class="compat-card fade-in"><div class="blood-type">O+</div><h4>Most common</h4><p>Donate to A+, B+, AB+, O+</p></div>
+      <div class="compat-card fade-in"><div class="blood-type">O-</div><h4>Universal Donor</h4><p>Can donate to all blood groups</p></div>
+      <div class="compat-card fade-in"><div class="blood-type">AB+</div><h4>Universal Receiver</h4><p>Can receive from all blood groups</p></div>
+      <div class="compat-card fade-in"><div class="blood-type">AB-</div><h4>Rare &amp; Precious</h4><p>Donate to AB+, AB-</p></div>
+      <div class="compat-card fade-in"><div class="blood-type">A-</div><h4>Donate to 4 groups</h4><p>A+, A-, AB+, AB-</p></div>
+      <div class="compat-card fade-in"><div class="blood-type">B-</div><h4>Donate to 4 groups</h4><p>B+, B-, AB+, AB-</p></div>
+    </div>
+    <div class="text-center" style="margin-top:36px">
+      <a href="compatibility.html" class="btn btn-outline">View Full Compatibility Chart →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AWARENESS ════════════════════════════════════════════ -->
+<section class="section" aria-label="Blood donation awareness">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Why Donate</span>
+      <h2>Be Someone's Hero Today</h2>
+      <p>Blood donation is one of the simplest and most impactful acts of kindness you can perform</p>
+    </div>
+    <div class="awareness-grid">
+      <div class="awareness-card fade-in">
+        <div class="awareness-icon">💪</div>
+        <h3>Healthy &amp; Safe</h3>
+        <p>Blood donation is completely safe. Your body replenishes donated blood within 4-8 weeks. It's quick, painless, and can be done 4 times a year.</p>
+      </div>
+      <div class="awareness-card fade-in">
+        <div class="awareness-icon">🌟</div>
+        <h3>Save 3 Lives</h3>
+        <p>One blood donation can save up to 3 lives. Your single act of generosity can support patients in surgeries, accidents, and those with blood disorders.</p>
+      </div>
+      <div class="awareness-card fade-in">
+        <div class="awareness-icon">🏥</div>
+        <h3>Always Needed</h3>
+        <p>Hospitals need a constant supply of blood. Blood cannot be manufactured — only donated humans can provide it. Every 2 seconds someone needs blood.</p>
+      </div>
+      <div class="awareness-card fade-in">
+        <div class="awareness-icon">❤️</div>
+        <h3>Health Benefits</h3>
+        <p>Regular donation reduces risk of heart disease, burns calories, stimulates blood cell production, and gives you a free health checkup each time.</p>
+      </div>
+      <div class="awareness-card fade-in">
+        <div class="awareness-icon">⚡</div>
+        <h3>Emergency Ready</h3>
+        <p>Accidents happen without warning. A ready blood supply can be the difference between life and death. Your donation today may save tomorrow's emergency.</p>
+      </div>
+      <div class="awareness-card fade-in">
+        <div class="awareness-icon">🤝</div>
+        <h3>Community Bond</h3>
+        <p>Blood donation builds community. The blood you donate today may flow in the veins of someone you know — a neighbor, a colleague, a friend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CTA SECTION ══════════════════════════════════════════ -->
+<section class="section" aria-label="Call to action">
+  <div class="container">
+    <div style="background:var(--gradient);border-radius:var(--radius-xl);padding:64px 40px;text-align:center;position:relative;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2280%22 cy=%2220%22 r=%2240%22 fill=%22rgba(255,255,255,0.06)%22/><circle cx=%2220%22 cy=%2280%22 r=%2230%22 fill=%22rgba(255,255,255,0.04)%22/></svg>');background-size:cover"></div>
+      <div style="position:relative;z-index:1">
+        <h2 style="color:#fff;margin-bottom:16px;font-size:clamp(1.6rem,4vw,2.4rem)">Ready to Save a Life?</h2>
+        <p style="color:rgba(255,255,255,0.85);max-width:500px;margin:0 auto 36px">It takes less than 5 minutes to post a blood request or find someone who needs your help right now.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <a href="request.html" class="btn btn-lg" style="background:#fff;color:var(--red-main);box-shadow:0 4px 20px rgba(0,0,0,0.2)">🩸 Post a Request</a>
+          <a href="guide.html" class="btn btn-lg btn-glass" style="border-color:rgba(255,255,255,0.5);color:#fff">💉 How to Donate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg width="28" height="35" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10 C50 10 10 55 10 80 C10 105 28 120 50 120 C72 120 90 105 90 80 C90 55 50 10 50 10Z" fill="#E0192D"/>
+          </svg>
+          Blood Connect
+        </div>
+        <p class="footer-desc">Emergency blood request platform connecting donors and patients instantly. Free, fast, and trusted by thousands across India.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+          <a href="https://www.linkedin.com/in/narendra-krishnan-k-s-a0646137b/" target="_blank" class="social-btn" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="request.html">Request Blood</a></li>
+          <li><a href="requests.html">View Requests</a></li>
+          <li><a href="compatibility.html">Compatibility</a></li>
+          <li><a href="guide.html">Donation Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Emergency</h4>
+        <ul>
+          <li><a href="tel:104">📞 104 — Blood Bank</a></li>
+          <li><a href="tel:108">🚑 108 — Ambulance</a></li>
+          <li><a href="tel:1800114477">🏥 1800-11-4477</a></li>
+          <li><a href="request.html">🆘 SOS Request</a></li>
+        </ul>
+        <div style="margin-top:20px;padding:16px;background:rgba(255,255,255,0.06);border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.1)">
+          <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.6">National Blood Transfusion Council helpline available 24×7 for emergencies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <span>Blood Connect made under JN FREE LANCING COMPANY</span>
+      <span class="dev-credit">
+        Developed with ❤️ by <a href="https://www.linkedin.com/in/narendra-krishnan-k-s-a0646137b/?skipRedirect=true" target="_blank" rel="noopener">Narendra Krishnan K S (AIML)</a>
+        &nbsp;·&nbsp;💝 Special thanks to <strong>JUHI JAHAN T S (CS)</strong>
+      </span>
+      <div style="display:flex;gap:16px">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<div id="fab-wrap" aria-label="Quick actions">
+  <button class="fab-main" id="sos-btn" aria-label="SOS Emergency">🆘</button>
+  <span class="fab-label">SOS</span>
+</div>
+
+<!-- Back to top -->
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<script src="js/api.js"></script>
+<script src="js/search.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Update hero stats dynamically
+  document.addEventListener('DOMContentLoaded', () => {
+    window.BloodConnectAPI.fetchRequests().then(data => {
+      const em = data.filter(r => r.urgency === 'Critical').length;
+      const t  = document.getElementById('stat-total');
+      const e  = document.getElementById('stat-emergency');
+      if (t) animateVal(t, data.length);
+      if (e) animateVal(e, em);
+    });
+
+    function animateVal(el, target) {
+      let cur = 0;
+      const step = Math.ceil(target / 30) || 1;
+      const t = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = cur;
+        if (cur >= target) clearInterval(t);
+      }, 50);
+    }
+  });
+</script>
+</body>
+</html>
